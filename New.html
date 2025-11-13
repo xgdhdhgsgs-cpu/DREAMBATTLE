@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAM BATTLE - India's Ultimate Esports Arena</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --primary-bg: #0F172A;
+      --secondary-bg: #1E293B;
+      --text-primary: #E2E8F0;
+      --text-secondary: #94A3B8;
+      --accent-color: #FACC15;
+      --border-color: #334155;
+    }
+
+    body {
+      background-color: var(--primary-bg);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .text-accent { color: var(--accent-color) !important; }
+
+    /* === NAVBAR === */
+    .navbar {
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.8);
+    }
+    .navbar-brand img {
+      width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;
+    }
+    .btn-accent {
+      background-color: var(--accent-color);
+      color: #000;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-accent:hover { background-color: #ffe94d; }
+
+    /* === HERO SECTION === */
+    #hero {
+      text-align: center;
+      padding: 140px 20px 100px;
+      background: radial-gradient(circle at center, #1E293B 0%, #0F172A 80%);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: "";
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(250,204,21,0.15), transparent 70%);
+      filter: blur(100px);
+      animation: pulse-bg 6s infinite alternate;
+    }
+    @keyframes pulse-bg {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 1; }
+    }
+
+    /* Glowing App Name */
+    .glow-text {
+      text-shadow: 0 0 10px rgba(250,204,21,0.7),
+                   0 0 20px rgba(250,204,21,0.5),
+                   0 0 30px rgba(250,204,21,0.3);
+      animation: pulseGlow 2s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 5px rgba(250,204,21,0.6); }
+      100% { text-shadow: 0 0 25px rgba(250,204,21,1); }
+    }
+
+    /* Letter animation */
+    .hero-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.05s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #hero p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 25px auto;
+      font-size: 1.1rem;
+    }
+
+    #hero img {
+      width: 280px; max-width: 90%;
+      margin-top: 40px;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 25px rgba(250,204,21,0.4));
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Swiper */
+    #games {
+      background-color: var(--secondary-bg);
+      padding: 80px 0;
+    }
+    #games h2 { text-align:center; margin-bottom:40px; }
+    .swiper-slide img {
+      width: 120px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      transition: transform 0.3s;
+    }
+    .swiper-slide img:hover { transform: scale(1.1); }
+
+    /* Cards / Steps / Features */
+    .step-card, .feature-box {
+      background: var(--secondary-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 30px;
+      transition: all 0.3s;
+    }
+    .step-card:hover, .feature-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-color);
+    }
+    .step-number {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 4rem;
+      opacity: 0.05;
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .accordion-button {
+      background-color: var(--secondary-bg);
+      color: var(--text-primary);
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: var(--accent-color);
+      color: #000;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--secondary-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    /* Mobile Download Bar */
+    .mobile-download-bar {
+      display: none;
+    }
+    @media(max-width:768px){
+      .mobile-download-bar {
+        display: block;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        background: var(--accent-color);
+        text-align: center;
+        padding: 15px;
+        z-index: 9999;
+      }
+      .mobile-download-bar a {
+        color: #000; font-weight: 700; text-decoration: none;
+      }
+    }
+
+    /* Scroll fade */
+    .fade-in-up {
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://i.supaimg.com/9078f8bf-dc80-462b-9316-5c230666cbea.jpg" alt="Logo">
+        <strong class="glow-text">DREAM BATTLE</strong>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="nav">
+        <ul class="navbar-nav me-3">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How to Play</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        </ul>
+        <a href="https://www.mediafire.com/file/xpxezad4yvxlzft/DREAM_BATTLE.apk/file" class="btn btn-accent">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="fade-in-up">
+      <h1 class="hero-title" id="animatedTitle"></h1>
+      <p>Step into the arena with <span class="glow-text fw-bold">DREAM BATTLE</span> — where skill meets glory.  
+      Compete, win, and earn real rewards in India’s biggest esports tournaments!</p>
+      <a href="https://www.mediafire.com/file/xpxezad4yvxlzft/DREAM_BATTLE.apk/file" class="btn btn-accent btn-lg mt-3">Download & Start Playing</a><br>
+      <a href="https://www.mediafire.com/file/xpxezad4yvxlzft/DREAM_BATTLE.apk/file" class="btn btn-outline-light btn-lg mt-3">Get ₹50 FREE on Signup!</a>
+      <div><img src="https://i.supaimg.com/9078f8bf-dc80-462b-9316-5c230666cbea.jpg" alt="Hero Image"></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games">
+    <div class="container text-center">
+      <h2 class="glow-text">Tournaments for Your Favorite Games</h2>
+      <div class="swiper mySwiper mt-4">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://www.gamerji.com/img/games/BGMI.png"></div>
+          <div class="swiper-slide"><img src="https://www.gamerji.com/img/games/FFM.png"></div>
+          <div class="swiper-slide"><img src="https://www.gamerji.com/img/games/Pubg_New_State.png"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="container text-center py-5">
+    <h2 class="mb-5 glow-text">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step-card position-relative">
+          <div class="step-number">01</div>
+          <i class="bi bi-download fs-2 text-accent"></i>
+          <h5>Download & Register</h5>
+          <p>Start by downloading <span class="text-accent fw-bold">DREAM BATTLE</span> and creating your player ID.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card position-relative">
+          <div class="step-number">02</div>
+          <i class="bi bi-trophy fs-2 text-accent"></i>
+          <h5>Join a Tournament</h5>
+          <p>Choose your favorite game and enter any live or upcoming tournament instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card position-relative">
+          <div class="step-number">03</div>
+          <i class="bi bi-cash-coin fs-2 text-accent"></i>
+          <h5>Play, Win & Withdraw</h5>
+          <p>Show your skills, climb the leaderboard, and withdraw your earnings instantly!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="container text-center py-5">
+    <h2 class="glow-text mb-5">Why Choose DREAM BATTLE</h2>
+    <div class="row g-4">
+      <div class="col-md-3"><div class="feature-box"><i class="bi bi-shield-lock"></i><h6>Secure & Fair Play</h6></div></div>
+      <div class="col-md-3"><div class="feature-box"><i class="bi bi-wallet2"></i><h6>Instant Withdrawals</h6></div></div>
+      <div class="col-md-3"><div class="feature-box"><i class="bi bi-people"></i><h6>Referral Bonuses</h6></div></div>
+      <div class="col-md-3"><div class="feature-box"><i class="bi bi-headset"></i><h6>24/7 Support</h6></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h5 class="glow-text">DREAM BATTLE</h5>
+    <p class="text-secondary">© 2025 DREAM BATTLE. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Mobile Download Bar -->
+  <div class="mobile-download-bar">
+    <a href="https://www.mediafire.com/file/xpxezad4yvxlzft/DREAM_BATTLE.apk/file">Download & Get ₹50 Bonus</a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // Hero animated title
+    const titleText = "India's Ultimate Esports Arena is Here";
+    const titleContainer = document.getElementById('animatedTitle');
+    titleText.split('').forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.style.animationDelay = `${i * 0.05}s`;
+      titleContainer.appendChild(span);
+    });
+
+    // Swiper
+    const swiper = new Swiper(".mySwiper", {
+      slidesPerView: 'auto',
+      spaceBetween: 40,
+      centeredSlides: true,
+      loop: true,
+      autoplay: { delay: 2000, disableOnInteraction: false },
+    });
+
+    // Scroll fade
+    const fadeEls = document.querySelectorAll('.fade-in-up');
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.2});
+    fadeEls.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
